@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Murano | Shifter slide workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#182d39;font:15px/1.5 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:28px 20px}small,.tag{font-weight:700;letter-spacing:1.6px;font-size:11px;color:#116c64}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px;margin:6px 0}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0 13px}.notice{background:#fff1d7;padding:12px 16px;border-left:4px solid #c4771d;color:#75420c;margin:15px 0}section{display:grid;grid-template-columns:1fr 1.14fr;gap:16px}article{background:white;border:1px solid #dae2e4;border-radius:14px;padding:20px;min-width:0}label{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:5px 0;gap:6px}input{font:600 15px monospace;border:1px solid #b1c2cc;border-radius:5px;text-align:right;padding:7px;width:87px;background:#f8fafb;color:#18323e}button{border:none;background:#dfecef;color:#154557;border-radius:6px;font:600 14px system-ui;padding:9px 13px;cursor:pointer}button.active,.save{background:#096b62;color:white}button:hover{filter:brightness(.93)}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}.note{font-size:13px;color:#49616d}hr{border:none;border-top:1px solid #dee5e9;margin:15px 0}#fig{display:block;width:100%;height:330px;background:#142b39;border-radius:10px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.metrics div{background:#f0f5f6;padding:8px 12px;font-size:12px}.metrics b{display:block;font-size:17px}a{color:#006966}#paper{display:none}#err{color:#a52d16;font-weight:bold}article+article{align-self:start}li{margin:7px 0}ol{padding-left:20px}
+@media(max-width:740px){section{grid-template-columns:1fr}main{padding:16px 10px}article{padding:14px}}
+@page{size:A4 portrait;margin:10mm}@media print{main{display:none}body{background:white}#paper{display:block}#paper svg{display:block}}
+</style>
+<main><div class="tag">NISSAN MURANO &nbsp; / &nbsp; 2008 REFERENCE &nbsp; / &nbsp; REV 01</div><h1>Shifter dust slide</h1>
+<p>Stepped PRND gate with a right-hand manual channel &nbsp;·&nbsp; Dimensions in millimetres</p>
+<div class="notice"><b>Bench prototype only.</b> The photo establishes the gate layout. The scale, guides and thicknesses are unverified. A loose or binding slide can obstruct gear selection. Do not install these trial parts in a working selector.</div>
+<section><article><h2>01 &nbsp; Size the pattern</h2>
+<p class="note">Measure across the silver shifter panel at P, perpendicular to its long edges. Start at the seam beside the storage lid and stop at the right edge of the silver panel. Exclude the storage lid.</p>
+<label>Silver panel width (assumed)<input id="scale" type="number" step=".1" value="90"></label>
+<div class="row"><button id="apply">Estimate from width</button><button id="reset">Reset</button></div>
+<p class="note">Rescaling replaces the plan dimensions. Set thicknesses and actual guide measurements separately.</p>
+<hr><div class="tag">LONGITUDINAL SLIDE</div><div id="primary"></div><hr>
+<div class="tag">LATERAL MOVEMENT</div><div id="secondary"></div>
+<p class="note">Opening diameter includes running clearance. Use the actual shaft width at the slide plane plus the measured clearance. Set lateral travel to zero only to model a round-hole sheet that floats sideways as a whole.</p>
+</article><article><h2>02 &nbsp; Check the motion</h2>
+<svg id="fig" viewBox="0 0 450 330" role="img" aria-label="Two moving sheets and the fixed stepped gear gate seen from above"></svg>
+<div class="row" id="gears"></div><p class="note">Teal shows the long strip. Gold shows the separate shutter. The dashed white line marks the approximate lever path. Select a position to inspect the proposed motion. This schematic assumes independent guides.</p>
+<div id="err" role="alert"></div><div id="metrics" class="metrics"></div>
+<div id="save"></div>
+<p class="note">STLs use millimetres. Print the paper outline at actual size, with headers and footers off. Verify the 50 mm scale bar before comparing parts.</p></article></section>
+<article style="margin-top:16px"><h2>03 &nbsp; Check against a detached trim assembly</h2>
+<ol><li>Compare the paper pattern with the underside of the bezel on a bench. Check the rail spacing, clear height, end pockets and any retaining tabs. The visible gate does not give these dimensions.</li>
+<li>The long strip moves fore and aft. The small shutter covers the transverse slot and must be captured separately while following the shaft. Neither sheet contains a snap-fit or a guide. If the trim cannot retain both pieces, this two-piece concept is unsuitable.</li>
+<li>Test with a dummy rod away from the car. Check every corner of the gate and the full +/− path. Reject any interference, exposed edge, buckling, lifting or loose part. The 93 mm default shutter sweep is wider than the assumed 90 mm panel. Measure the actual free space below the panel before proceeding. The displayed envelope excludes running clearance and assumes flat sheets. A curved guide changes the space required.</li>
+<li>For a bench print on an A1, place each sheet flat at 100% in Bambu Studio. At the initial settings use 0.20 mm first and subsequent layers, solid fill and no supports. Inspect the layer preview for three and two layers respectively. A bench test does not establish heat resistance or road safety.</li></ol>
+<hr><p class="note"><b>Basis of the draft.</b> The supplied oblique view was approximated as a rectangular panel. The estimated lever centre spans roughly 29% of panel width laterally and 69% longitudinally. The default 90 mm panel width is a scaling assumption. The other dimensions are design choices. No Nissan slide drawing was located. The <a href="https://jdmfsm.info/Auto/Japan/Nissan/Murano/Z50%20Murano%20%282003-2007%29/2007%20Murano%20Z50%20Service%20Manual%20USDM%20%28SM7E-1A34U1%29/cvt.pdf#page=198">Z50 manual, CVT-198</a> shows the larger assembly. The <a href="https://www.nissanpartsdeal.com/parts/nissan-ind-auto-trans~96944-cb80a.html">S/SL indicator</a> differs from your photo.</p></article></main><div id="paper"></div><script>
+
+
+// All dimensions in mm. Positive Y points toward dashboard.
+function design({W,L,T,D,X,Y,B,F,R,U}){
+ const A=D+X, C=A+X+2*B, H=D+2*B+6;
+ if(![W,L,T,D,X,Y,B,F,R,U].every(Number.isFinite)||Math.min(W,L,T,D,B,F,R,U)<=0||X<0||Y<0||T>4||U>4||Math.max(W,L,C,H)>600||D<2||Math.min(T,U)<.1||B<1)throw Error('Use positive, practical dimensions in mm. Travel may be zero.');
+ if(W<A+2||Math.min(F,L-F)<D/2+1||R>Math.min(W,L)/2-0.1)throw Error('The slot or corner radius does not fit the strip.');
+ if(Math.min(F,L-F)-D/2<R&&(W-A)/2<R)throw Error('Move the opening clear of the rounded ends.');
+ const main={w:W,l:L,t:T,r:R,a:A,d:D,f:F,name:'Longitudinal-slide'};
+ const cross={w:C,l:H,t:U,r:Math.min(3,H/4),a:D,d:D,f:H/2,name:'Transverse-shutter'};
+ return {main,cross,A,C,H,sweep:C+X,stack:T+U,span:L+Y,parts:X?[main,cross]:[main]};
+}
+function mesh({w,l,t,r,a,d,f}){
+ let O=[],I=[],tris=[];
+ for(let k=0;k<4;k++){
+   let x=[1,-1,-1,1][k], y=[1,1,-1,-1][k];
+   for(let j=0;j<=32;j++){
+    const angle=(k+j/32)*Math.PI/2, c=Math.cos(angle), s=Math.sin(angle);
+    O.push([w/2+x*(w/2-r)+r*c,l/2+y*(l/2-r)+r*s]);
+    I.push([w/2+x*(a-d)/2+d*c/2,l-f+d*s/2]);
+   }
+ }
+ const pt=(p,z)=>[...p.map(v=>Math.round(v*1e5)/1e5),z];
+ function tri(p,q,s){
+   let u=q.map((v,k)=>v-p[k]),v=s.map((val,k)=>val-p[k]);
+   let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],m=Math.hypot(...n);
+   if(m<1e-10)return;
+   tris.push([...n.map(x=>x/m),...p,...q,...s]);
+ }
+ for(let i=0;i<O.length;i++){
+  const j=(i+1)%O.length;
+  for(let [p,q,s] of [[O[i],O[j],I[j]],[O[i],I[j],I[i]]]){
+   tri(pt(p,t),pt(q,t),pt(s,t));tri(pt(p,0),pt(s,0),pt(q,0));
+  }
+  for(let [p,q] of [[O[i],O[j]],[I[j],I[i]]]){
+   tri(pt(p,0),pt(q,0),pt(q,t));tri(pt(p,0),pt(q,t),pt(p,t));
+  }
+ }
+ let buf=new ArrayBuffer(84+50*tris.length),view=new DataView(buf);
+ new Uint8Array(buf).set(new TextEncoder().encode('Murano gate study | unverified bench prototype | millimetres'));
+ view.setUint32(80,tris.length,true);
+ tris.forEach((face,i)=>face.forEach((x,k)=>view.setFloat32(84+50*i+4*k,x,true)));
+ return buf;
+}
+function drawing(p){
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+p.w+'mm" height="'+p.l+'mm" viewBox="0 0 '+p.w+' '+p.l+'"><g fill="none" stroke="black" stroke-width="0.08"><rect width="'+p.w+'" height="'+p.l+'" rx="'+p.r+'"/><rect x="'+(p.w-p.a)/2+'" y="'+(p.f-p.d/2)+'" width="'+p.a+'" height="'+p.d+'" rx="'+p.d/2+'"/></g></svg>'
+}
+const defaults={W:54,L:168,T:0.6,D:11,X:26,Y:62,B:2,F:84,R:4,U:0.4};
+
+const $=id=>document.getElementById(id),keys=Object.keys(defaults),round=x=>Math.round(x*100)/100;
+let pos=0;
+const labels=['Strip width','Overall length','Strip thickness','Opening diameter','Sideways centre travel','Fore–aft centre travel','Shutter overlap at extremes','Front edge to opening centre','Strip corner radius','Shutter thickness'];
+keys.forEach((k,i)=>{$('WLTRF'.includes(k)?'primary':'secondary').insertAdjacentHTML('beforeend','<label>'+labels[i]+'<input type="number" step="0.1" id="'+k+'" value="'+defaults[k]+'"></label>')});
+const gears=[['P',-.25,0],['R',-.16,.32],['N',-.46,.60],['D',-.5,.82],['M',.5,.82],['+',.5,.6],['−',.5,1]];
+gears.forEach(([g],i)=>{let b=document.createElement('button');b.textContent=g;b.onclick=()=>{pos=i;update()};$('gears').append(b)});
+function outline(p,x,y,col,cut=false){
+ let left=x-p.w/2,top=y-p.f;
+ return '<g transform="translate('+left+' '+top+')"><rect width="'+p.w+'" height="'+p.l+'" rx="'+p.r+'" fill="'+(cut?'none':col)+'" stroke="'+(cut?'black':col)+'" stroke-width="'+(cut?.18:.5)+'"/><rect x="'+(p.w-p.a)/2+'" y="'+(p.f-p.d/2)+'" width="'+p.a+'" height="'+p.d+'" rx="'+p.d/2+'" fill="'+(cut?'none':'#142b39')+'" stroke="'+(cut?'black':'#142b39')+'" stroke-width="'+(cut?.18:.1)+'"/></g>'
+}
+function saveAs(filename,data,type){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function update(){
+ $('save').replaceChildren();$('err').textContent='';$('fig').replaceChildren();$('metrics').replaceChildren();$('paper').replaceChildren();
+ Array.from($('gears').children).forEach((b,i)=>b.className=i===pos?'active':'');
+ try{
+ let p=Object.fromEntries(keys.map(k=>[k,$(k).valueAsNumber])),{W,L,T,D,X,Y,B,F,R,U}=p;
+ const {main,cross,A,C,H,sweep,stack,span,parts}=design(p);
+ let x=gears[pos][1]*X,y=gears[pos][2]*Y;
+ let z=Math.min(275/(L+Y),305/Math.max(W,sweep,D+X)),cy=165+(F-span/2)*z;
+ const gate='M '+(-X*.26)+' 0 H '+(-X*.15)+' V '+Y*.36+' H '+(-X*.32)+' V '+Y*.58+' H '+(-X*.5)+' V '+Y*.82+' H '+(X*.5)+' M '+(X*.5)+' '+Y*.6+' V '+Y;
+ $('fig').innerHTML='<g font-family="system-ui" font-size="11" fill="#c6d6df"><text x="16" y="23">TOP VIEW</text><text x="225" y="19" text-anchor="middle">FRONT ↑</text><text x="434" y="23" text-anchor="end">'+gears[pos][0]+'</text></g><g transform="translate(225 '+cy+') scale('+z+')">'+outline(main,0,y,'#2ea69a')+(X?outline(cross,x,y,'#f8bc58'):'')+'<path d="'+gate+'" stroke="white" fill="none" stroke-width="'+(1.3/z)+'" stroke-dasharray="'+(4/z)+' '+(3/z)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+D*.41+'" fill="#dbe4e9" stroke="#142b39" stroke-width=".5"/></g>';
+ let metrics=[['Strip',W+' × '+L+' × '+T],['Slot',round(A)+' × '+D],...(X?[['Shutter',round(C)+' × '+round(H)+' × '+U],['Stack height',round(stack)],['Shutter sweep',round(sweep)]]:[]),['Flat length swept',round(span)]];
+ $('metrics').innerHTML=metrics.map(([k,v])=>'<div>'+k+'<b>'+v+' mm</b></div>').join('');
+ if(Math.min(F,L-F)<Y+D/2+2)$('err').textContent='The short end may expose the gate at full travel. Check the end overlap.';
+ function btn(label,fn,primary=false){let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(primary)b.className='save';return b}
+ for(let part of parts){
+  let row=document.createElement('div');row.className='row';row.append(btn(part.name.replace('-',' ')+' · STL',()=>saveAs('Trial-'+part.name+'.stl',mesh(part),'model/stl'),true),btn('SVG',()=>saveAs('Trial-'+part.name+'.svg',drawing(part),'image/svg+xml')));$('save').append(row)
+ }
+ if(W+(X?C+10:0)<187&&Math.max(L,X?H:0)<244){
+  $('paper').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="188mm" height="273mm" viewBox="0 0 188 273"><g font-family="Arial" font-size="4"><text x="1" y="6" font-weight="bold">MURANO   /   BENCH PATTERN   •   FRONT ↑   /   UNVERIFIED</text><text x="1" y="13">Strip '+W+' × '+L+' × '+T+' mm   /   Opening '+round(A)+' × '+D+' mm   /   Centre from front '+F+' mm</text>'+outline(main,1+W/2,20+F,'',true)+(X?outline(cross,W+11+C/2,20+H/2,'',true):'')+'<path d="M1 266v5m0-2.5h50m0-2.5v5" stroke="black" stroke-width=".25" fill="none"/><text x="56" y="270">50 mm   /   Print at 100%   /   Check scale first</text></g></svg>';
+  $('save').append(btn('Print 1:1 paper pattern',()=>window.print()))
+ }else $('save').insertAdjacentText('beforeend','Pattern exceeds A4. Export individual SVG outlines.');
+ }catch(e){$('err').textContent=e.message}
+}
+$('reset').onclick=()=>{keys.forEach(k=>$(k).value=defaults[k]);$('scale').value=90;pos=0;update()};
+$('apply').onclick=()=>{let s=$('scale').valueAsNumber;if(!(s>0))return $('err').textContent='Enter the width in mm.';keys.filter(k=>!['T','U'].includes(k)).forEach(k=>$(k).value=Math.round(defaults[k]*s/9)/10);update()};
+keys.forEach(k=>$(k).oninput=update);update();
+</script></html>
